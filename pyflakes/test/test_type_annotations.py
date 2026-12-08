@@ -634,6 +634,14 @@ class TestTypeAnnotations(TestCase):
             return None
         """, m.UndefinedName)
 
+    def test_annotated_type_aliased_import_with_string_metadata(self):
+        self.flakes("""
+        from typing_extensions import Annotated as WithSchema
+
+        def f(x: WithSchema[int, 'hello']) -> None:
+            return None
+        """)
+
     def test_literal_type_some_other_module(self):
         """err on the side of false-negatives for types named Literal"""
         self.flakes("""
